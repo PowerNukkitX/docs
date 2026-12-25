@@ -98,3 +98,19 @@ public void onChat(PlayerChatEvent event) {
 <Callout type="warn">
   Use `MONITOR` only to observe the final outcome, for logging or statistics. Do not change the event there: other plugins have already acted on it.
 </Callout>
+
+<Exercise id="listener" task="Welcome a returning player in private, but announce a newcomer to everyone.">
+
+```java
+@EventHandler
+public void onJoin(PlayerJoinEvent event) {
+    Player player = event.getPlayer();
+    if (player.hasPlayedBefore()) {
+        player.sendMessage("Welcome back, " + player.getName() + "!");
+    } else {
+        player.getServer().broadcastMessage("Say hello to " + player.getName() + "!");
+    }
+}
+```
+
+</Exercise>

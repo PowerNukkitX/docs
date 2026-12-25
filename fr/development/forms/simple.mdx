@@ -133,3 +133,15 @@ Server.getInstance().getScheduler().scheduleDelayedTask(() -> {
     }
 }, 3 * 20);
 ```
+
+<Exercise id="simple-form" task="Affichez un formulaire à deux boutons, Survival et Creative, qui changent le mode de jeu du joueur, et un message s'il le ferme sans choisir.">
+
+```java
+SimpleForm form = new SimpleForm("Mode de jeu", "Choisissez");
+form.addButton("Survival", pl -> pl.setGamemode(Player.SURVIVAL))
+    .addButton("Creative", pl -> pl.setGamemode(Player.CREATIVE));
+form.onClose(pl -> pl.sendMessage("Rien n'a changé."));
+form.send(player);
+```
+
+</Exercise>

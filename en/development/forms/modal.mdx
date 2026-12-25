@@ -115,3 +115,17 @@ ModalForm form = new ModalForm("Ingots", "Do you want to buy 1x Netherite Ingot 
             .onClose(pl -> pl.sendMessage("Oh no, you've closed the form!"))
             .send(player);
 ```
+
+<Exercise id="modal-form" task="Before emptying a player's inventory, ask them to confirm. Nothing is lost when they say no.">
+
+```java
+new ModalForm("Empty your inventory?", "This cannot be undone.")
+    .yes("Empty it", pl -> {
+        pl.getInventory().clearAll();
+        pl.sendMessage("Your inventory is empty.");
+    })
+    .no("Keep it", pl -> pl.sendMessage("Nothing changed."))
+    .send(player);
+```
+
+</Exercise>

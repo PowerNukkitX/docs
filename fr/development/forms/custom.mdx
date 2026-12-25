@@ -182,3 +182,19 @@ CustomForm form = new CustomForm("Settings")
             .onClose(pl -> pl.sendMessage("Oh no, you've closed the form!"))
             .send(player);
 ```
+
+<Exercise id="custom-form" task="Demandez le mode de jeu préféré (une liste) et pourquoi (un champ de texte), puis renvoyez la réponse. Dites-le si la raison est vide.">
+
+```java
+CustomForm form = new CustomForm("Votre préféré");
+form.addElement(new ElementDropdown("Mode de jeu", List.of("Survival", "Skyblock", "Creative")));
+form.addElement(new ElementInput("Pourquoi ?"));
+form.onSubmit((pl, response) -> {
+    String mode = response.getDropdownResponse(0).elementText();
+    String why = response.getInputResponse(1);
+    pl.sendMessage(why.isBlank() ? "Dites-nous pourquoi !" : mode + ": " + why);
+});
+form.send(player);
+```
+
+</Exercise>

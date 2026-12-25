@@ -98,3 +98,19 @@ public void onChat(PlayerChatEvent event) {
 <Callout type="warn">
   Réservez `MONITOR` à l'observation du résultat final, pour des logs ou des statistiques. N'y modifiez pas l'événement : d'autres plugins ont déjà agi en conséquence.
 </Callout>
+
+<Exercise id="listener" task="Saluez en privé un joueur qui revient, mais annoncez un nouveau venu à tout le monde.">
+
+```java
+@EventHandler
+public void onJoin(PlayerJoinEvent event) {
+    Player player = event.getPlayer();
+    if (player.hasPlayedBefore()) {
+        player.sendMessage("Content de vous revoir, " + player.getName() + "!");
+    } else {
+        player.getServer().broadcastMessage("Dites bonjour à " + player.getName() + "!");
+    }
+}
+```
+
+</Exercise>

@@ -115,3 +115,17 @@ ModalForm form = new ModalForm("Ingots", "Do you want to buy 1x Netherite Ingot 
             .onClose(pl -> pl.sendMessage("Oh no, you've closed the form!"))
             .send(player);
 ```
+
+<Exercise id="modal-form" task="Avant de vider l'inventaire d'un joueur, demandez-lui de confirmer. Rien n'est perdu s'il refuse.">
+
+```java
+new ModalForm("Vider votre inventaire ?", "C'est définitif.")
+    .yes("Vider", pl -> {
+        pl.getInventory().clearAll();
+        pl.sendMessage("Votre inventaire est vide.");
+    })
+    .no("Garder", pl -> pl.sendMessage("Rien n'a changé."))
+    .send(player);
+```
+
+</Exercise>

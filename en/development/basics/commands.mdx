@@ -190,3 +190,23 @@ Every `exec` returns a `CommandResult`:
 <Callout type="info">
   A complete example is in [ExamplePlugin-Maven](https://github.com/PowerNukkitX/ExamplePlugin-Maven). Questions? Ask on [Discord](https://discord.gg/powernukkitx).
 </Callout>
+
+<Exercise id="commands" task="Write a /coin command that answers heads or tails at random, and refuses the console.">
+
+```java
+@Override
+public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+    if (!command.getName().equalsIgnoreCase("coin")) {
+        return false;
+    }
+    if (!(sender instanceof Player player)) {
+        sender.sendMessage("Only a player can toss a coin.");
+        return true;
+    }
+    boolean heads = ThreadLocalRandom.current().nextBoolean();
+    player.sendMessage(heads ? "Heads" : "Tails");
+    return true;
+}
+```
+
+</Exercise>

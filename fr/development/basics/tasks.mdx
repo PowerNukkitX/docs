@@ -122,3 +122,24 @@ this.getServer().getScheduler().scheduleAsyncTask(this, new FetchTask());
 <Callout type="info">
   Vous préférez les annotations ? `@ScheduleTask` planifie une classe ou une méthode statique pour vous : voir [Processeur d'annotations](/docs/fr/development/basics/annotations).
 </Callout>
+
+<Exercise id="tasks" task="Faites un compte à rebours de 5 dans le chat, un nombre par seconde, dites Partez !, puis arrêtez la tâche.">
+
+```java
+private TaskHandler countdown;
+
+private void startCountdown() {
+    AtomicInteger left = new AtomicInteger(5);
+    this.countdown = this.getServer().getScheduler().scheduleRepeatingTask(this, () -> {
+        int seconds = left.getAndDecrement();
+        if (seconds > 0) {
+            this.getServer().broadcastMessage("Départ dans " + seconds);
+            return;
+        }
+        this.getServer().broadcastMessage("Partez !");
+        this.countdown.cancel();
+    }, 20);
+}
+```
+
+</Exercise>
